@@ -15,7 +15,6 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 import java.util.ArrayList;
 
 @TeleOp(name = "TeleOp")
-@Disabled
 public class TeleOpAutoAlignAprilTag extends LinearOpMode {
     Robot robot;
     boolean shooterOn = false;
