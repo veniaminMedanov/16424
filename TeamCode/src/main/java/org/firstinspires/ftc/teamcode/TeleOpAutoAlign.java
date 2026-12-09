@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teamcode;
 
 import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
@@ -7,6 +7,9 @@ import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+import org.firstinspires.ftc.teamcode.AutoPathsOg;
+import org.firstinspires.ftc.teamcode.Robot;
 
 @TeleOp(name = "TeleOpAutoalign")
 public class TeleOpAutoAlign extends LinearOpMode {

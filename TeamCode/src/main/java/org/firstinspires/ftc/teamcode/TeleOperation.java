@@ -1,13 +1,15 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.Robot;
+
 @TeleOp(name = "TeleOp")
 @Disabled
 public class TeleOperation extends LinearOpMode {
-    Robot robot;
+    org.firstinspires.ftc.teamcode.Robot robot;
     @Override
     public void runOpMode() {
         // INIT

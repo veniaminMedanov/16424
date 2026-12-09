@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teamcode;
 
 import static com.pedropathing.ivy.commands.Commands.instant;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
@@ -10,10 +10,13 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.AutoPathsOg;
+import org.firstinspires.ftc.teamcode.Robot;
+
 @Autonomous
 public class AutoAlt extends LinearOpMode {
-    Robot robot;
-    Team team = Team.BLUE;
+    org.firstinspires.ftc.teamcode.Robot robot;
+    org.firstinspires.ftc.teamcode.Team team = org.firstinspires.ftc.teamcode.Team.BLUE;
 
     @Override
     public void runOpMode() {
@@ -29,9 +32,9 @@ public class AutoAlt extends LinearOpMode {
             telemetry.addData("Team (a for red, b for blue", team.name());
             telemetry.update();
             if (gamepad1.aWasPressed()) {
-                team = Team.RED;
+                team = org.firstinspires.ftc.teamcode.Team.RED;
             } else if (gamepad1.bWasPressed()) {
-                team = Team.BLUE;
+                team = org.firstinspires.ftc.teamcode.Team.BLUE;
             }
         }
         if (isStopRequested()) {

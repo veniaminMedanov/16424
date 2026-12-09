@@ -1,14 +1,15 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.teamcode;
 
 import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.AutoPaths;
+import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.vision.apriltag.AprilTagClusterDetection;
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 
@@ -16,11 +17,11 @@ import java.util.ArrayList;
 
 @TeleOp(name = "TeleOp")
 public class TeleOpAutoAlignAprilTag extends LinearOpMode {
-    Robot robot;
+    org.firstinspires.ftc.teamcode.Robot robot;
     boolean shooterOn = false;
     boolean descorerOn = false;
     Command activeCommand = null;
-    Team team = Team.BLUE;
+    org.firstinspires.ftc.teamcode.Team team = org.firstinspires.ftc.teamcode.Team.BLUE;
     @Override
     public void runOpMode() {
         // INIT
@@ -35,9 +36,9 @@ public class TeleOpAutoAlignAprilTag extends LinearOpMode {
             telemetry.addData("Team (a for red, b for blue)", team.name());
             telemetry.update();
             if (gamepad1.aWasPressed()) {
-                team = Team.RED;
+                team = org.firstinspires.ftc.teamcode.Team.RED;
             } else if (gamepad1.bWasPressed()) {
-                team = Team.BLUE;
+                team = org.firstinspires.ftc.teamcode.Team.BLUE;
             }
             telemetry.update();
         }
@@ -62,7 +63,7 @@ public class TeleOpAutoAlignAprilTag extends LinearOpMode {
                             AprilTagClusterDetection clusterDetection = (AprilTagClusterDetection) detection;
                             if (
                                     clusterDetection.metadata != null &&
-                                    clusterDetection.metadata.name.startsWith(team == Team.BLUE ? "B" : "R") &&
+                                    clusterDetection.metadata.name.startsWith(team == org.firstinspires.ftc.teamcode.Team.BLUE ? "B" : "R") &&
                                     clusterDetection.ftcPose != null &&
                                     clusterDetection.ftcPose.roll > -90 &&
                                     clusterDetection.ftcPose.roll < 90) {
