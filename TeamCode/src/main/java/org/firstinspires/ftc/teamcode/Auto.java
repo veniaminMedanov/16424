@@ -59,33 +59,33 @@ public class Auto extends LinearOpMode {
 
     Command run() {
         return sequential(
-                instant(() -> robot.follower.holdEnd.set(false)),
-                deadline(
-                        sequential(
-                                setShooterOn(true),
-                                waitMs(1000).raceWith(waitUntil(() -> robot.pollen.getVelocity() == 1460)),
-                                setIndexerOn(true),
-                                waitMs(5000),
-                                setIndexerOn(false),
-                                setShooterOn(false)
-                        ),
-                        hold(robot.follower, audienceScoring)
+                hold(robot.follower, audienceScoring),
+                // Shoot
+                sequential(
+                        setShooterOn(true),
+                        waitMs(500).raceWith(waitUntil(() -> robot.pollen.getVelocity() == 1460)),
+                        setIndexerOn(true),
+                        waitMs(4000),
+                        setIndexerOn(false),
+                        setShooterOn(false)
                 ),
+                // Garden
                 parallel(
                         follow(robot.follower, startToGarden()),
                         setIntakeOn(true)
                 ),
-                hold(robot.follower, garden),
                 waitMs(1000),
+                // Opposite shoot
                 parallel(
                         follow(robot.follower, gardenToOppositeScoring()),
                         setShooterOn(true)
                 ),
                 parallel(
                         setIntakeOn(false),
-//                        hold(robot.follower, robot.follower.pose()).raceWith(waitMs(5000)),
                         setIndexerOn(true)
                 ),
+                waitMs(5000),
+                // Flower Intake
                 parallel(
                         setIndexerOn(false),
                         setShooterOn(false),
@@ -97,39 +97,39 @@ public class Auto extends LinearOpMode {
                         waitMs(500)
                 ),
                 parallel(
-                        follow(robot.follower, backFlowerPrepToBackFlowerIntake()),
+                        follow(robot.follower, backFlowerPrepToBackFlowerIntake()).raceWith(waitMs(2000)),
                         waitMs(4000)
                 ),
                 follow(robot.follower, backFlowerIntakeToBackFlowerPrep()),
-                parallel(
-                        setDescorerOn(false),
-                        waitMs(500)
-                ),
+                setDescorerOn(false),
+                // Shoot
                 parallel(
                         setShooterOn(true),
                         follow(robot.follower, backFlowerPrepToOppositeScoring())
                 ),
-                parallel(
-                        hold(robot.follower).raceWith(waitMs(5000)),
-                        setIndexerOn(true)
-                ),
+                setIndexerOn(true),
+                waitMs(5000),
+                // Park
                 parallel(
                         setIndexerOn(false),
                         setShooterOn(false),
                         follow(robot.follower, oppositeScoringToPark())
-                ),
-                hold(robot.follower)
+                )
         );
     }
+
     Command setShooterOn(boolean on) {
         return instant(() -> robot.setShooterOn(on));
     }
+
     Command setIndexerOn(boolean on) {
         return instant(() -> robot.setIndexerOpen(on));
     }
+
     Command setIntakeOn(boolean on) {
         return instant(() -> robot.intake.setPower(on ? 1 : 0));
     }
+
     Command setDescorerOn(boolean on) {
         return instant(() -> robot.setDescorerOn(on));
     }

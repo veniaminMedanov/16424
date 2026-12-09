@@ -10,10 +10,11 @@ public class AutoPaths {
     static final PoseFactory poseFactory = PoseFactory.degrees();
     static final Pose init = poseFactory.of(Robot.width/2, 44 - (Robot.length /2), 90);
     static final Pose audienceScoring = poseFactory.of(61, Robot.length /2, 90);
-    static final Pose garden = poseFactory.of(Robot.width/2, Robot.length /2, 90);
+//    static final Pose garden = poseFactory.of(Robot.width/2, Robot.length /2, 90);
+    static final Pose garden = poseFactory.of(8.3, 8.7, 90);
     static final Pose startToGardenControl1 = poseFactory.of(7.8125, 36, 0);
-//    static final Pose oppositeScoring = poseFactory.of(56+(Robot.width/2), Robot.fieldLength-(Robot.length), -90);
-    static final Pose oppositeScoring = poseFactory.of(70, 130, -90);
+//    static final Pose oppositeScoring = poseFactory.of(56+(Robot.width/2), Robot.fieldLength-(Robot.length/2), -90);
+    static final Pose oppositeScoring = poseFactory.of(61.5, 128, -95);
     static final Pose gardenToOppositeScoringControl1 = poseFactory.of(56.1793, 28.5991, 0);
     static final Pose gardenToOppositeScoringControl2 = poseFactory.of(5.3126, 137.6475, 0);
     static final Pose gardenToOppositeScoringControl3 = poseFactory.of(6.3797, 133.8852, 0);
@@ -24,18 +25,19 @@ public class AutoPaths {
     static final Pose park = poseFactory.of(13, 120, 0);
     static final Pose oppositeScoringToStartControl1 = poseFactory.of(83.794, 110.6712, 0);
     static final Pose backFlowerPrep = poseFactory.of(46.75, 118.5, -90);
-    static final Pose backFlowerIntake = poseFactory.of(46.75, Robot.fieldLength-(5 + (Robot.length/2)), -90);
+//    static final Pose backFlowerIntake = poseFactory.of(46.75, Robot.fieldLength-(5 + (Robot.length/2)), -90);
+    static final Pose backFlowerIntake = poseFactory.of(49, 125.5, -90);
     static Path oppositeScoringToBackFlowerIntakePrep() {
         return Paths.curve(oppositeScoring, control1, backFlowerPrep).constant(oppositeScoring);
     }
     static Path backFlowerPrepToOppositeScoring() {
-        return Paths.curve(backFlowerPrep, gardenToOppositeScoringControl3, oppositeScoring).constant(backFlowerPrep);
+        return Paths.curve(backFlowerPrep, control1, oppositeScoring).constant(backFlowerPrep);
     }
     static Path backFlowerPrepToBackFlowerIntake() {
         return Paths.line(backFlowerPrep, backFlowerIntake).constant(backFlowerPrep);
     }
     static Path backFlowerIntakeToBackFlowerPrep() {
-        return Paths.curve(backFlowerIntake, backFlowerPrep).constant(backFlowerIntake);
+        return Paths.line(backFlowerIntake, backFlowerPrep).constant(backFlowerIntake);
     }
     static Path oppositeScoringToPark() {
         return Paths.curve(oppositeScoring, oppositeScoringToStartControl1, park).linear(oppositeScoring, park);

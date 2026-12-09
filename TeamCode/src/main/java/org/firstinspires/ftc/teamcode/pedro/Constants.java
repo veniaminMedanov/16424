@@ -21,8 +21,8 @@ public class Constants {
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        c.xPodOffset.set(-1.5854623749500185);
-        c.yPodOffset.set(5.5033634215828);
+        c.xPodOffset.set(1.375);
+        c.yPodOffset.set(-6.25);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
@@ -62,6 +62,7 @@ public class Constants {
                 c.maxAchievableStrafeVelocity.set(58.02422988572166);
                 c.naturalForwardDeceleration.set(34.47594828906289);
                 c.naturalStrafeDeceleration.set(65.91420409428302);
+//                c.maxPathSpeed.set(0.25);
             }
     );
 
