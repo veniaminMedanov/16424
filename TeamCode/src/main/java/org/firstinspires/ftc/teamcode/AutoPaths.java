@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.teamcode;
+package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.api.Paths;
 
@@ -14,8 +14,8 @@ public class AutoPaths {
     static final Pose audienceScoring = poseFactory.of(61, org.firstinspires.ftc.teamcode.Robot.length /2, 90);
     static final Pose garden = poseFactory.of(org.firstinspires.ftc.teamcode.Robot.width/2, org.firstinspires.ftc.teamcode.Robot.length /2, 90);
     static final Pose startToGardenControl1 = poseFactory.of(7.8125, 36, 0);
-    //    static final Pose oppositeScoring = poseFactory.of(56+(Robot.width/2), Robot.fieldLength-(Robot.length), -90);
-    static final Pose oppositeScoring = poseFactory.of(61.5, 128, -95);
+        static final Pose oppositeScoring = poseFactory.of(56+(Robot.width/2), Robot.fieldLength-(Robot.length), -90);
+//    static final Pose oppositeScoring = poseFactory.of(61.5, 128, -95);
     static final Pose gardenToOppositeScoringControl1 = poseFactory.of(56.1793, 28.5991, 0);
     static final Pose gardenToOppositeScoringControl2 = poseFactory.of(5.3126, 137.6475, 0);
     static final Pose gardenToOppositeScoringControl3 = poseFactory.of(6.3797, 133.8852, 0);

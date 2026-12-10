@@ -1,31 +1,20 @@
-package org.firstinspires.ftc.teamcode.teamcode;
+package org.firstinspires.ftc.teamcode;
 
-import static com.pedropathing.ivy.commands.Commands.instant;
-import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.commands.Commands.waitUntil;
+import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static com.pedropathing.ivy.pedro.PedroCommands.hold;
-import static org.firstinspires.ftc.teamcode.AutoPaths.audienceScoring;
-import static org.firstinspires.ftc.teamcode.AutoPaths.backFlowerIntakeToBackFlowerPrep;
-import static org.firstinspires.ftc.teamcode.AutoPaths.backFlowerPrepToBackFlowerIntake;
-import static org.firstinspires.ftc.teamcode.AutoPaths.backFlowerPrepToOppositeScoring;
-import static org.firstinspires.ftc.teamcode.AutoPaths.gardenToOppositeScoring;
-import static org.firstinspires.ftc.teamcode.AutoPaths.oppositeScoringToBackFlowerIntakePrep;
-import static org.firstinspires.ftc.teamcode.AutoPaths.oppositeScoringToPark;
-import static org.firstinspires.ftc.teamcode.AutoPaths.startToGarden;
+import static org.firstinspires.ftc.teamcode.AutoPaths.*;
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.Robot;
-
 @Autonomous
 public class Auto extends LinearOpMode {
-    org.firstinspires.ftc.teamcode.Robot robot;
+    Robot robot;
     Team team = Team.BLUE;
 
     @Override

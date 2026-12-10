@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.teamcode;
+package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.pedro.PedroCommands.hold;
 
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 
 @TeleOp(name = "TeleOp")
 public class TeleOpAutoAlignAprilTag extends LinearOpMode {
-    org.firstinspires.ftc.teamcode.Robot robot;
+    Robot robot;
     boolean shooterOn = false;
     boolean descorerOn = false;
     Command activeCommand = null;
