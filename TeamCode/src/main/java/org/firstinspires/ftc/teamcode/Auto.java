@@ -64,7 +64,7 @@ public class Auto extends LinearOpMode {
                         setShooterOn(true),
                         waitMs(500).raceWith(waitUntil(() -> robot.pollen.getVelocity() == 1460)),
                         setIndexerOn(true),
-                        waitMs(4000),
+                        waitMs(3500),
                         setIndexerOn(false),
                         setShooterOn(false)
                 ),
@@ -83,7 +83,7 @@ public class Auto extends LinearOpMode {
                         setIntakeOn(false),
                         setIndexerOn(true)
                 ),
-                waitMs(5000),
+                waitMs(3500),
                 // Flower Intake
                 parallel(
                         setIndexerOn(false),
@@ -107,7 +107,7 @@ public class Auto extends LinearOpMode {
                         follow(robot.follower, backFlowerPrepToOppositeScoring())
                 ),
                 setIndexerOn(true),
-                waitMs(5000),
+                waitMs(3500),
                 // Park
                 parallel(
                         setIndexerOn(false),
