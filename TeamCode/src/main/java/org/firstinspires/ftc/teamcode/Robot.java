@@ -62,6 +62,10 @@ public class Robot {
     pollen.setVelocity(shooterOn ? 1460 : 0);
     // nectar.setPower(shooterOn ? 0.45 : 0);
   }
+  void setShooterOn(boolean shooterOn, double speed) {
+    pollen.setVelocity(shooterOn ? speed : 0);
+    // nectar.setPower(shooterOn ? 0.45 : 0);
+  }
 
   void setIndexerOpen(boolean open) {
     leftIndexer.setPosition(open ? 0.65 : 0.3);
